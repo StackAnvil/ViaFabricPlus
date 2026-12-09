@@ -30,3 +30,14 @@ dependencies {
 
     compileOnly(libs.modmenu)
 }
+
+// ViaBackwards and ViaAprilFools depend on upstream ViaVersion, which has no 26.4 build yet
+val viaVersion = libs.viaversion.common.get()
+allprojects {
+    configurations.configureEach {
+        resolutionStrategy.dependencySubstitution {
+            substitute(module("com.viaversion:viaversion-common"))
+                .using(module("${viaVersion.module}:${viaVersion.versionConstraint.requiredVersion}"))
+        }
+    }
+}
